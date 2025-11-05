@@ -2,7 +2,17 @@ import type { TurboModule } from 'react-native';
 import { TurboModuleRegistry, NativeModules } from 'react-native';
 
 export interface Spec extends TurboModule {
-  multiply(a: number, b: number): number;
+  /**
+   * Get device fingerprint ID (SHA-256 hash)
+   * @returns Promise resolving to fingerprint ID string
+   */
+  getDeviceId(): Promise<string>;
+
+  /**
+   * Get detailed device fingerprint as JSON string
+   * @returns Promise resolving to fingerprint JSON string
+   */
+  getFingerprint(): Promise<string>;
 }
 
 // Try to get the TurboModule first (new architecture)

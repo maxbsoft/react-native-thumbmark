@@ -2253,6 +2253,7 @@ PODS:
     - React-perflogger (= 0.81.4)
     - React-utils (= 0.81.4)
     - SocketRocket
+  - SimpleKeychain (1.3.0)
   - SocketRocket (0.7.1)
   - Thumbmark (0.1.0):
     - boost
@@ -2280,6 +2281,7 @@ PODS:
     - ReactCodegen
     - ReactCommon/turbomodule/bridging
     - ReactCommon/turbomodule/core
+    - SimpleKeychain (~> 1.1)
     - SocketRocket
     - Yoga
   - Yoga (0.0.0)
@@ -2362,6 +2364,7 @@ DEPENDENCIES:
 
 SPEC REPOS:
   trunk:
+    - SimpleKeychain
     - SocketRocket
 
 EXTERNAL SOURCES:
@@ -2582,8 +2585,9 @@ SPEC CHECKSUMS:
   ReactAppDependencyProvider: 433ddfb4536948630aadd5bd925aff8a632d2fe3
   ReactCodegen: 1d05923ad119796be9db37830d5e5dc76586aa00
   ReactCommon: 394c6b92765cf6d211c2c3f7f6bc601dffb316a6
+  SimpleKeychain: 9c0f3ca8458fed74e01db864d181c5cbe278603e
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
-  Thumbmark: b7142e51bfde4ee6e5cb4f1c7b7e58615e810e52
+  Thumbmark: 5e86fc7d09c93f85c997ddaff3bc48d76ffd8952
   Yoga: 922d794dce2af9c437f864bf4093abfa7a131adb
 
 PODFILE CHECKSUM: 891c9cbf4e0087f41ba55ddb12b14961bfe049b3

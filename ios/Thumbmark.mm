@@ -1,26 +1,47 @@
 #import "Thumbmark.h"
 
+#if __has_include(<Thumbmark/Thumbmark-Swift.h>)
+#import <Thumbmark/Thumbmark-Swift.h>
+#else
+#import "Thumbmark-Swift.h"
+#endif
+
 @implementation Thumbmark
 
 RCT_EXPORT_MODULE()
 
-#ifdef RCT_NEW_ARCH_ENABLED
-// New Architecture (TurboModule) support - synchronous by default
-- (NSNumber *)multiply:(double)a b:(double)b {
-    NSNumber *result = @(a * b);
-    return result;
+// MARK: - Thumbmark Methods
+
+RCT_EXPORT_METHOD(getDeviceId:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject)
+{
+    [ThumbmarkBridge getDeviceId:^(NSString * _Nullable deviceId, NSError * _Nullable error) {
+        if (error != nil) {
+            reject(@"THUMBMARK_ERROR", @"Failed to get device ID", error);
+        } else {
+            resolve(deviceId);
+        }
+    }];
 }
 
+RCT_EXPORT_METHOD(getFingerprint:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject)
+{
+    [ThumbmarkBridge getFingerprint:^(NSString * _Nullable fingerprint, NSError * _Nullable error) {
+        if (error != nil) {
+            reject(@"THUMBMARK_ERROR", @"Failed to get fingerprint", error);
+        } else {
+            resolve(fingerprint);
+        }
+    }];
+}
+
+#ifdef RCT_NEW_ARCH_ENABLED
+// New Architecture (TurboModule) support
 - (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:
     (const facebook::react::ObjCTurboModule::InitParams &)params
 {
     return std::make_shared<facebook::react::NativeThumbmarkSpecJSI>(params);
-}
-#else
-// Old Architecture (Bridge) support - use blocking synchronous method
-RCT_EXPORT_BLOCKING_SYNCHRONOUS_METHOD(multiply:(double)a b:(double)b)
-{
-    return @(a * b);
 }
 #endif
 
