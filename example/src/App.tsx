@@ -6,10 +6,15 @@ import {
   ScrollView,
   ActivityIndicator,
 } from 'react-native';
-import { getDeviceId, getFingerprint } from 'react-native-thumbmark';
+import {
+  getDeviceId,
+  getFingerprint,
+  getPersistentId,
+} from 'react-native-thumbmark';
 
 export default function App() {
   const [deviceId, setDeviceId] = useState<string>('Loading...');
+  const [persistentId, setPersistentId] = useState<string>('Loading...');
   const [fingerprint, setFingerprint] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -22,8 +27,10 @@ export default function App() {
     try {
       setLoading(true);
       const id = await getDeviceId();
+      const pid = await getPersistentId();
       const fp = await getFingerprint();
       setDeviceId(id);
+      setPersistentId(pid);
       setFingerprint(fp);
       setError(null);
     } catch (e) {
@@ -50,6 +57,14 @@ export default function App() {
           <View style={styles.section}>
             <Text style={styles.label}>Device ID (SHA-256):</Text>
             <Text style={styles.value}>{deviceId}</Text>
+          </View>
+
+          <View style={styles.section}>
+            <Text style={styles.label}>Persistent ID (UUID):</Text>
+            <Text style={styles.value}>{persistentId}</Text>
+            <Text style={styles.description}>
+              This ID persists across app reinstalls
+            </Text>
           </View>
 
           {fingerprint && (
@@ -122,5 +137,11 @@ const styles = StyleSheet.create({
   errorText: {
     color: '#c00',
     fontSize: 14,
+  },
+  description: {
+    fontSize: 12,
+    color: '#999',
+    marginTop: 8,
+    fontStyle: 'italic',
   },
 });

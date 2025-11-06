@@ -36,6 +36,20 @@ RCT_EXPORT_METHOD(getFingerprint:(RCTPromiseResolveBlock)resolve
     }];
 }
 
+RCT_EXPORT_METHOD(getPersistentId:(double)expiryDays
+                  resolve:(RCTPromiseResolveBlock)resolve
+                  reject:(RCTPromiseRejectBlock)reject)
+{
+    NSNumber *days = (expiryDays > 0) ? @((int)expiryDays) : nil;
+    [ThumbmarkBridge getPersistentId:days completion:^(NSString * _Nullable persistentId, NSError * _Nullable error) {
+        if (error != nil) {
+            reject(@"THUMBMARK_ERROR", @"Failed to get persistent ID", error);
+        } else {
+            resolve(persistentId);
+        }
+    }];
+}
+
 #ifdef RCT_NEW_ARCH_ENABLED
 // New Architecture (TurboModule) support
 - (std::shared_ptr<facebook::react::TurboModule>)getTurboModule:

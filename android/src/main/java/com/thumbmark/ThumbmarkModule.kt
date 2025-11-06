@@ -44,6 +44,17 @@ class ThumbmarkModule(private val reactContext: ReactApplicationContext) :
     }
   }
 
+  @ReactMethod
+  override fun getPersistentId(expiryDays: Double?, promise: Promise) {
+    try {
+      val days = if (expiryDays != null && expiryDays > 0) expiryDays.toInt() else null
+      val persistentId = PersistentIdHelper.getPersistentId(reactContext, days)
+      promise.resolve(persistentId)
+    } catch (e: Exception) {
+      promise.reject("THUMBMARK_ERROR", "Failed to get persistent ID", e)
+    }
+  }
+
   companion object {
     const val NAME = "Thumbmark"
   }

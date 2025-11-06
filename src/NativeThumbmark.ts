@@ -13,6 +13,14 @@ export interface Spec extends TurboModule {
    * @returns Promise resolving to fingerprint JSON string
    */
   getFingerprint(): Promise<string>;
+
+  /**
+   * Get persistent device ID (UUID) stored in secure storage
+   * This ID persists across app reinstalls (iOS: via iCloud keychain, Android: via backup)
+   * @param expiryDays Optional number of days until the ID expires and a new one is generated
+   * @returns Promise resolving to persistent UUID string
+   */
+  getPersistentId(expiryDays?: number): Promise<string>;
 }
 
 // Try to get the TurboModule first (new architecture)
