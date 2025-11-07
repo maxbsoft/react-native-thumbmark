@@ -1,0 +1,78 @@
+# Build artifacts
+example/
+node_modules/
+lib/
+
+# iOS
+ios/build/
+*.xcworkspace
+*.xcuserstate
+*.xcodeproj/*
+!*.xcodeproj/project.pbxproj
+
+# Android
+android/build/
+android/.gradle/
+android/gradle/
+android/gradlew
+android/gradlew.bat
+android/local.properties
+*.iml
+.gradle/
+.idea/
+
+# Testing
+__tests__/
+__fixtures__/
+__mocks__/
+coverage/
+*.test.ts
+*.test.tsx
+*.test.js
+*.test.jsx
+*.spec.ts
+*.spec.tsx
+*.spec.js
+*.spec.jsx
+
+# Configuration files
+.vscode/
+.editorconfig
+.eslintcache
+.eslintignore
+.prettierignore
+.watchmanconfig
+.yarnrc.yml
+.yarn/
+yarn.lock
+package-lock.json
+
+# Git
+.git/
+.gitignore
+.gitattributes
+
+# CI/CD
+.github/
+.gitlab-ci.yml
+.travis.yml
+.circleci/
+
+# Documentation (keeping only README.md)
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+PUBLISHING.md
+docs/
+
+# Temporary files
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Development
+.lefthook.yml
+tsconfig.tsbuildinfo
