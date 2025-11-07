@@ -1,6 +1,6 @@
 {
   "name": "react-native-thumbmark",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Device fingerprinting library for React Native with persistent ID support. Generate unique device identifiers on iOS and Android.",
   "main": "./lib/module/index.js",
   "types": "./lib/typescript/src/index.d.ts",
